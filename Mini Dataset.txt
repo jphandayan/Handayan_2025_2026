@@ -1,0 +1,124 @@
+from fractions import Fraction
+
+def parse_score(value):
+    if "/" in value:
+        return float(Fraction(value))
+    return float(value)
+
+def summarize(scores):
+    if not scores:
+        print("\nNo scores available.\n")
+        return
+    print("\nFriend\t\tTotal\t\tAverage\t\tLowest\t\tHighest")
+    print("-------------------------------------------------------------")
+    for friend, subjects in scores.items():
+        all_scores = []
+        for subject_scores in subjects.values():
+            all_scores.extend(subject_scores)
+        if all_scores:
+            total = sum(all_scores)
+            avg = total / len(all_scores)
+            mn = min(all_scores)
+            mx = max(all_scores)
+            print(f"{friend}\t\t{total:.2f}\t\t{avg:.2f}\t\t{mn:.2f}\t\t{mx:.2f}")
+        else:
+            print(f"{friend}\t\tNo scores yet")
+    print()
+
+
+def display_data(scores):
+    if not scores:
+        print("\nNo data to display.\n")
+        return
+    print("\n🫧*•ғʀɪᴇɴᴅʟʏ ᴄᴏᴍᴘᴇᴛɪᴛɪᴏɴ ᴛʀᴀᴄᴋᴇʀ•*🫧")
+    for friend, subjects in scores.items():
+        print(f"\n{friend}:")
+        if not subjects:
+            print("   No subjects yet.")
+        for subject, marks in subjects.items():
+            if marks:
+                print(f"   {subject}: {['{:.2f}'.format(m) for m in marks]}")
+            else:
+                print(f"   {subject}: No scores yet.")
+    print()
+
+def leaderboard(scores):
+    ranking = []
+    for friend, subjects in scores.items():
+        all_scores = []
+        for subject_scores in subjects.values():
+            all_scores.extend(subject_scores)
+        if all_scores:
+            avg = sum(all_scores) / len(all_scores)
+            ranking.append((friend, avg))
+    if not ranking:
+        print("\nNo scores yet to rank.\n")
+        return
+    ranking.sort(key=lambda x: x[1], reverse=True)
+    print("\nLEADERBOARD")
+    print("--------------------------")
+    for i, (friend, avg) in enumerate(ranking, start=1):
+        print(f"{i}. {friend} — Average: {avg:.2f}")
+    print()
+
+def main():
+    scores = {}
+    week = 1
+    while True:
+        print(f"🫧*•ғʀɪᴇɴᴅʟʏ ᴄᴏᴍᴘᴇᴛɪᴛɪᴏɴ ᴛʀᴀᴄᴋᴇʀ•*🫧")
+        print("꒰𝟙꒱ ‧₊˚𝙰𝚍𝚍 𝙵𝚛𝚒𝚎𝚗𝚍 / 𝚂𝚞𝚋𝚓𝚎𝚌𝚝 / 𝚂𝚌𝚘𝚛𝚎𝚜˚₊‧")
+        print("꒰𝟚꒱ ‧₊˚𝙳𝚒𝚜𝚙𝚕𝚊𝚢 𝙰𝚕𝚕 𝙳𝚊𝚝𝚊˚₊‧")
+        print("꒰𝟛꒱ ‧₊˚𝙳𝚒𝚜𝚙𝚕𝚊𝚢 𝚂𝚞𝚖𝚖𝚊𝚛𝚢˚₊‧")
+        print("꒰𝟜꒱ ‧₊˚𝚂𝚑𝚘𝚠 𝙻𝚎𝚊𝚍𝚎𝚛𝚋𝚘𝚊𝚛𝚍˚₊‧")
+        print("꒰𝟝꒱ ‧₊˚𝚁𝚎𝚜𝚝𝚊𝚛𝚝 𝚆𝚎𝚎𝚔˚₊‧")
+        print("꒰𝟞꒱ ‧₊˚𝙴𝚡𝚒𝚝˚₊‧")
+        choice = input("✧˚𝐄𝐧𝐭𝐞𝐫 𝐜𝐡𝐨𝐢𝐜𝐞˚✧: ")
+        if choice == "1":
+            friend = input("\n✧˚𝐄𝐧𝐭𝐞𝐫 𝐟𝐫𝐢𝐞𝐧𝐝'𝐬 𝐧𝐚𝐦𝐞˚✧:").strip().title()
+            if friend not in scores:
+                scores[friend] = {}
+                print(f"✧˚𝐀𝐝𝐝𝐞𝐝 𝐧𝐞𝐰 𝐟𝐫𝐢𝐞𝐧𝐝˚✧: {friend}")
+            subject = input("✧˚𝐄𝐧𝐭𝐞𝐫 𝐬𝐮𝐛𝐣𝐞𝐜𝐭 𝐧𝐚𝐦𝐞˚✧: ").strip().title()
+            if subject not in scores[friend]:
+                scores[friend][subject] = []
+                print(f"✧˚𝐀𝐝𝐝𝐞𝐝 𝐧𝐞𝐰 𝐬𝐮𝐛𝐣𝐞𝐜𝐭 𝐟𝐨𝐫 {friend}˚✧: {subject}")
+            try:
+                num_tests = int(input(f"✧˚𝐇𝐨𝐰 𝐦𝐚𝐧𝐲 𝐭𝐞𝐬𝐭 𝐬𝐜𝐨𝐫𝐞𝐬 𝐭𝐨 𝐚𝐝𝐝 𝐟𝐨𝐫 {subject}?˚✧"))
+                for i in range(num_tests):
+                    score_input = input(f"✧˚𝐄𝐧𝐭𝐞𝐫 𝐬𝐜𝐨𝐫𝐞 #{i+1} (𝐞.𝐠. 𝟗/𝟏𝟎 𝐨𝐫 𝟖𝟓)˚✧: ")
+                    score = parse_score(score_input)
+                    scores[friend][subject].append(score)
+                print("✧˚𝐒𝐜𝐨𝐫𝐞𝐬 𝐚𝐝𝐝𝐞𝐝 𝐬𝐮𝐜𝐜𝐞𝐬𝐬𝐟𝐮𝐥𝐥𝐲˚✧\n")
+            except ValueError:
+                print("✧˚𝐈𝐧𝐯𝐚𝐥𝐢𝐝 𝐢𝐧𝐩𝐮𝐭˚✧\n")
+        elif choice == "2":
+            display_data(scores)
+        elif choice == "3":
+            summarize(scores)
+        elif choice == "4":
+            leaderboard(scores)
+        elif choice == "5":
+            print("\n🫧*•ғɪɴᴀʟ sᴜᴍᴍᴀʀʏ ᴏғ ᴛʜᴇ ᴡᴇᴇᴋ•*🫧")
+            display_data(scores)
+            summarize(scores)
+            leaderboard(scores)
+            confirm = input("✧˚𝐑𝐞𝐬𝐭𝐚𝐫𝐭 𝐰𝐞𝐞𝐤 𝐚𝐧𝐝 𝐜𝐥𝐞𝐚𝐫 𝐚𝐥𝐥 𝐬𝐜𝐨𝐫𝐞𝐬?˚✧(y/n): ").lower()
+            if confirm == "y":
+                scores.clear()
+                week += 1
+                print ("✧˚𝐀𝐥𝐥 𝐬𝐜𝐨𝐫𝐞𝐬 𝐜𝐥𝐞𝐚𝐫𝐞𝐝. 𝐒𝐭𝐚𝐫𝐭𝐢𝐧𝐠 𝐚 𝐧𝐞𝐰 𝐰𝐞𝐞𝐤.˚✧\n")
+            else:
+                print("✧˚𝐑𝐞𝐬𝐭𝐚𝐫𝐭 𝐜𝐚𝐧𝐜𝐞𝐥𝐞𝐝˚✧\n")
+        elif choice == "6":
+            print("\✧˚𝐄𝐱𝐢𝐭𝐢𝐧𝐠 𝐩𝐫𝐨𝐠𝐫𝐚𝐦...\n")
+            break
+        else:
+            print("✧˚𝐈𝐧𝐯𝐚𝐥𝐢𝐝 𝐜𝐡𝐨𝐢𝐜𝐞.˚✧\n")
+
+if __name__ == "__main__":
+    main()
+
+#A. Why did you choose this dataset?
+#A. I chose this dataset because it’s simple and relatable, showing friends’ weekly test scores that are easy to record and compare.
+#B.How does a 2D array help organize and work with this kind of data?
+#B. A 2D array helps by organizing scores in rows and columns, making it easy to store, access, and compute totals or averages.

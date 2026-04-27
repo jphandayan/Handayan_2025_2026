@@ -1,0 +1,14 @@
+student = []
+
+for i in range(3):
+    student_info={}
+    student_info["name"] = input("Enter name: ")
+    student_info["age"] = input("Enter age: ")
+    student_info["grade"] = input("Enter grade: ")
+    student.append (student_info)
+    
+for i in student:
+    print("\nStudent Record:")
+    print("Name:", i["name"])
+    print("Age:", i["age"])
+    print("Grade:", i["grade"])
